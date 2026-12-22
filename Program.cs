@@ -120,17 +120,20 @@ namespace GIK299_labb_1
 
                         // Wind chill-uträkningen
                         double windChillTemperature = 13.12 + 0.6215 * outTemp - 11.37 * powWindSpeed + 0.3965 * outTemp * powWindSpeed;
-
+                        
+                        //Avrundning till 1 decimal för korrekt utskrift
+                        windChillTemperature = Math.Round(windChillTemperature, 1);
+                        
                         //Utskrift med resultatet
                         Console.WriteLine("Det är " + outTemp.ToString("F1") + "º ute och vinden blåser i " + windSpeed.ToString("F1") + " km/h.\nDetta betyder att wind chill-temperaturen är " + windChillTemperature.ToString("F1") + "º.");
                         Thread.Sleep(800);
                         Console.WriteLine();
 
                         //Utskrift beroende på resultatet på windChillTemperature
-                        if (windChillTemperature >= -25)
+                        if (windChillTemperature > -25)
                         { Console.WriteLine("\tKlassificering: Kallt"); }
 
-                        else if (windChillTemperature < -25 && windChillTemperature >= -35)
+                        else if (windChillTemperature <= -25 && windChillTemperature >= -35)
                         { Console.WriteLine("\tKlassificering: Mycket kallt"); }
 
                         else if (windChillTemperature < -35 && windChillTemperature >= -60)
